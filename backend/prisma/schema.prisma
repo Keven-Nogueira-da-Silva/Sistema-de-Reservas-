@@ -1,0 +1,41 @@
+// ============================================================
+// Schema Prisma — Cantinho da Nega
+// Sistema de Gestão de Reservas
+// ============================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================
+// Model: Reserva
+// Representa cada reserva feita por um cliente no sistema.
+// ============================================================
+model Reserva {
+  id            Int       @id @default(autoincrement())
+  nomeCliente   String    @map("nome_cliente") @db.VarChar(150)
+  telefone      String    @db.VarChar(20)
+  dataReserva   DateTime  @map("data_reserva") @db.Date
+  horario       String    @db.VarChar(10)
+  observacao    String?   @map("observacao") @db.Text
+  status        Status    @default(CONFIRMADO)
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  @@map("reservas")
+}
+
+// ============================================================
+// Enum: Status
+// Define os possíveis estados de uma reserva.
+// ============================================================
+enum Status {
+  CONFIRMADO
+  CANCELADO
+  PENDENTE
+}
