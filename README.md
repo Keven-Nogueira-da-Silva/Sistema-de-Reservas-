@@ -250,4 +250,5 @@ npm run preview  # Visualiza a build de produção localmente
 
 ---
 
-**Desenvolvido com ❤️ para o Cantinho da Nega**
+**Desenvolvido com ❤️ para o Cantinho da Nega**(minha Mâe)
+
